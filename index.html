@@ -3,8 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Art Room Tools</title>
-<meta name="description" content="Free browser tools for art students: an idea generator, a camera manual-mode simulator, a daily drawing warm-up and a spray-paint stencil maker. No login, nothing to install.">
+<title>Open Studio: free tools for creators, educators and learners</title>
+<meta name="description" content="Free browser tools made in an art classroom: an idea generator, a camera manual-mode simulator, a daily drawing warm-up, a spray-paint stencil maker, a group maker and a beat-synced slideshow maker. No login, nothing to install.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Open Studio: free tools for creators, educators and learners">
+<meta property="og:description" content="Six free browser tools made in an art classroom. No login, nothing to install.">
+<meta property="og:url" content="https://jayamohanj-cmd.github.io/Art-classroom-tools/">
+<meta property="og:image" content="https://jayamohanj-cmd.github.io/Art-classroom-tools/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -20,6 +29,8 @@
   --blue: #2b45a8;    --blue-ink: #ffffff;
   --red: #cf2e2e;     --red-ink: #ffffff;
   --green: #217a5c;   --green-ink: #ffffff;
+  --magenta: #c8236e; --magenta-ink: #ffffff;  /* Slideshow Maker's own stage-light accent */
+  --orange: #e8762b;  --orange-ink: #23211d;   /* a dyed craft stick, from Group Shuffle */
   --paint: var(--yellow); --paint-ink: var(--yellow-ink);
   --accent: var(--red);
   --accent-ink: #ffffff;
@@ -58,6 +69,8 @@ a { color: inherit; }
 .p-blue { --paint: var(--blue); --paint-ink: var(--blue-ink); }
 .p-red { --paint: var(--red); --paint-ink: var(--red-ink); }
 .p-green { --paint: var(--green); --paint-ink: var(--green-ink); }
+.p-magenta { --paint: var(--magenta); --paint-ink: var(--magenta-ink); }
+.p-orange { --paint: var(--orange); --paint-ink: var(--orange-ink); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .wrap { padding-inline: var(--m); }
@@ -89,7 +102,7 @@ p { margin: 0; }
 /* ---------- nav ---------- */
 .nav { display: flex; align-items: center; justify-content: space-between; padding-block: 24px; gap: 24px; }
 .wordmark { display: inline-flex; align-items: center; gap: 12px; font: 800 1.375rem/1 var(--display); letter-spacing: -0.02em; text-decoration: none; }
-.swatches { display: inline-grid; grid-template-columns: repeat(2, 9px); gap: 3px; }
+.swatches { display: inline-grid; grid-template-columns: repeat(3, 9px); gap: 3px; }
 .swatches i { width: 9px; height: 9px; border-radius: 2px; background: var(--paint); }
 .nav ul { list-style: none; display: flex; gap: 32px; margin: 0; padding: 0; font-size: var(--step-body); }
 .nav a:not(.wordmark) { text-decoration: none; font-weight: 600; transition: color .2s; }
@@ -188,6 +201,12 @@ figcaption { font-size: var(--step-small); color: var(--muted); margin-top: 10px
 .tool .links { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 24px; align-items: center; }
 .tool .links .btn { padding: .9em 1.2em; }
 
+.shelf { display: flex; align-items: baseline; gap: 18px; margin: 0 0 56px; padding-top: 22px; border-top: 2px solid var(--ink); }
+.shelf h3 { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem); line-height: 1; }
+.shelf p { color: var(--muted); font-size: var(--step-body); }
+.shelf + .tool { margin-top: 0; }
+.tool + .shelf { margin-top: 160px; }
+
 /* ---------- list ---------- */
 .next { padding-top: var(--section); }
 .next h2 { padding-left: 3vw; }
@@ -224,7 +243,7 @@ figcaption { font-size: var(--step-small); color: var(--muted); margin-top: 10px
 .foot .legal > span:last-child { white-space: nowrap; }
 .foot .legal { margin-top: auto; display: flex; justify-content: space-between; gap: 24px; font-size: var(--step-small); color: var(--field-1-muted); padding-top: 64px; }
 .foot .legal a { color: inherit; }
-.bigname { font: 800 14.6vw/0.8 var(--display); font-variation-settings: "opsz" 96; white-space: nowrap; letter-spacing: -0.055em; transform: translateY(16%); margin: 8px 0 0 calc(var(--m) * -0.3); }
+.bigname { font: 800 20vw/0.8 var(--display); font-variation-settings: "opsz" 96; white-space: nowrap; letter-spacing: -0.055em; transform: translateY(16%); margin: 8px 0 0 calc(var(--m) * -0.3); }
 
 /* ---------- entrances ---------- */
 .js .rise { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .8s var(--ease); transition-delay: calc(var(--i, 0) * 80ms); }
@@ -254,6 +273,9 @@ figcaption { font-size: var(--step-small); color: var(--muted); margin-top: 10px
   .tool .cluster { grid-column: 1 / -1; padding: 28px 0 0; display: flex; flex-direction: column; }
   .tool .cluster figure { order: 3; width: 78%; align-self: flex-end; margin: 32px 0 0; }
   .tool + .tool { margin-top: 88px; }
+  .tool + .shelf { margin-top: 104px; }
+  .tool .visual.fit { aspect-ratio: 16 / 11; }
+  .shelf { flex-direction: column; gap: 8px; margin-bottom: 36px; }
   .next h2 { padding-left: 0; }
   .next h2 .l2 { margin-left: 0; }
   .next-note { grid-column: 1 / -1; padding-left: 0; }
@@ -268,7 +290,7 @@ figcaption { font-size: var(--step-small); color: var(--muted); margin-top: 10px
   .foot ul { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 10px 20px; }
   .foot .invite .btn { width: 100%; justify-content: space-between; }
   .foot .legal { flex-direction: column; gap: 8px; }
-  .bigname { font-size: 14.4vw; }
+  .bigname { font-size: 19.6vw; }
   .nav ul { gap: 18px; }
 }
 @media (min-width: 561px) and (max-width: 900px) {
@@ -295,10 +317,9 @@ figcaption { font-size: var(--step-small); color: var(--muted); margin-top: 10px
 
 <header class="hero wrap p-yellow" id="hero">
   <nav class="nav" aria-label="Main">
-    <a class="wordmark" href="#top"><span class="swatches" aria-hidden="true"><i class="p-yellow"></i><i class="p-blue"></i><i class="p-red"></i><i class="p-green"></i></span>Art Room Tools</a>
+    <a class="wordmark" href="#top"><span class="swatches" aria-hidden="true"><i class="p-yellow"></i><i class="p-blue"></i><i class="p-red"></i><i class="p-green"></i><i class="p-orange"></i><i class="p-magenta"></i></span>Open Studio</a>
     <ul>
       <li><a href="#tools">Tools</a></li>
-      <li><a href="#next">Coming next</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="https://github.com/jayamohanj-cmd">GitHub</a></li>
     </ul>
@@ -306,7 +327,7 @@ figcaption { font-size: var(--step-small); color: var(--muted); margin-top: 10px
   <div class="hero-body" id="top">
     <div class="hero-text">
       <h1 class="sentence"><span class="line">I need</span><span class="line"><span class="need" id="need">an idea</span></span></h1>
-      <p class="lede">Free tools for art students, made in an art classroom. No login, nothing to install.</p>
+      <p class="lede">Free tools for creators, educators and learners, made in an art classroom. No login, nothing to install.</p>
       <div class="picker">
         <p id="pick-label">What do you need right now?</p>
         <div class="chips" role="group" aria-labelledby="pick-label">
@@ -314,6 +335,8 @@ figcaption { font-size: var(--step-small); color: var(--muted); margin-top: 10px
           <button class="chip p-blue" type="button" data-need="warm" aria-pressed="false">A warm-up</button>
           <button class="chip p-red" type="button" data-need="camera" aria-pressed="false">Camera practice</button>
           <button class="chip p-green" type="button" data-need="stencil" aria-pressed="false">A stencil</button>
+          <button class="chip p-orange" type="button" data-need="groups" aria-pressed="false">Groups</button>
+          <button class="chip p-magenta" type="button" data-need="slides" aria-pressed="false">A slideshow</button>
         </div>
       </div>
       <div class="go"><a class="btn" id="go" href="https://jayamohanj-cmd.github.io/Idea-Generator/"><span id="go-label">Open the Idea Generator</span> <span class="arr" aria-hidden="true">→</span></a></div>
@@ -324,6 +347,8 @@ figcaption { font-size: var(--step-small); color: var(--muted); margin-top: 10px
         <img data-need="warm" src="img/prev-warmup.jpg" alt="The Daily Drawing Warm-Up: one large drawing prompt with a timer line under it" width="1800" height="1125">
         <img data-need="camera" src="img/prev-manual.jpg" alt="Manual Mode: a lighthouse scene with a light meter, a goal checklist and three dials" width="1800" height="1125">
         <img data-need="stencil" src="img/prev-stencil.jpg" alt="Spray Paint Portraits: a portrait split into three sprayed stencil layers" width="1800" height="1125">
+        <img data-need="groups" src="img/prev-groups.jpg" alt="Group Shuffle on the projector: six colour groups of four names on dyed craft sticks" width="1800" height="1125">
+        <img data-need="slides" src="img/prev-slideshow.jpg" alt="Slideshow Maker: photo thumbnails, a big preview with a title card, and a strip of shots cut on the beats of a song" width="1800" height="1125">
       </div>
       <figcaption id="cap"><b>Idea Generator</b> Pull a card when you’re stuck.</figcaption>
     </figure>
@@ -333,22 +358,24 @@ figcaption { font-size: var(--step-small); color: var(--muted); margin-top: 10px
 <main>
   <section class="intro wrap" aria-labelledby="intro-h">
     <div class="grid intro-grid">
-      <h2 id="intro-h" class="rise">Made in class, <span class="l2">for any class</span></h2>
+      <h2 id="intro-h" class="rise">Made in class, <span class="l2">for any studio</span></h2>
       <figure class="big rise" style="--i:2; margin-inline-start:0; margin-block:0">
         <img src="img/art-class-1899.jpg" alt="Students in long rows of drawing desks copy plaster casts in an art class, 1899" width="1536" height="1193" loading="lazy">
         <figcaption>Students drawing in an art class, Washington, D.C., 1899.</figcaption>
       </figure>
       <div class="copy rise" style="--i:1">
-        <p>Each tool began as a real problem in class: a blank page, a camera nobody would take off auto, a stencil that fell apart when it was cut. Each one is a single web page that runs on a school Chromebook and stores nothing about you.</p>
+        <p>Each tool began as a real problem in class: a blank page, a camera nobody would take off auto, a stencil that fell apart when it was cut, the same friends sitting together every lesson, a year of photos and no time to edit them. Each one is a single web page that runs on a school Chromebook and stores nothing about you.</p>
       </div>
     </div>
   </section>
 
   <section class="work wrap" id="tools" aria-labelledby="tools-h">
     <div class="head-row">
-      <h2 id="tools-h" class="rise">Four tools, free to use</h2>
+      <h2 id="tools-h" class="rise">Six tools, free to use</h2>
       <p class="rise" style="--i:1">Open any of them in a browser. Each one's code is on GitHub for any teacher to copy and change.</p>
     </div>
+
+    <div class="shelf rise"><h3>For learners</h3><p>Students use these themselves, in class or at home.</p></div>
 
     <article class="tool grid p-yellow" style="--h: 82svh" aria-labelledby="t1">
       <div class="visual rise"><img src="img/idea-card.jpg" alt="The Hybridize card: a sneaker before, and after, crossed with a shark, with two questions to ask yourself" width="920" height="1220" loading="lazy"></div>
@@ -405,20 +432,43 @@ figcaption { font-size: var(--step-small); color: var(--muted); margin-top: 10px
         </div>
       </div>
     </article>
-  </section>
 
-  <section class="next wrap" id="next" aria-labelledby="next-h">
-    <h2 id="next-h" class="rise">On the drawing <span class="l2">board next</span></h2>
-    <div class="grid next-body">
-      <p class="next-note rise" style="--i:1"><span class="state on">Upcoming</span> A new media art web tool, in the works now.</p>
-    </div>
+    <div class="shelf rise"><h3>For educators</h3><p>For running the room, and for showing what happened in it.</p></div>
+
+    <article class="tool grid p-orange" style="--h: 62svh" aria-labelledby="t5">
+      <div class="visual fit rise"><img src="img/groups-present.jpg" alt="Group Shuffle in Present mode: red, blue, green, yellow, orange and pink groups, each with a shape and four names written on craft sticks" width="1600" height="1000" loading="lazy" style="object-fit: contain"></div>
+      <div class="cluster">
+        <figure class="rise" style="--i:1"><img src="img/groups-full.jpg" alt="Group Shuffle setup: how many groups, students per group, the class list and six colour groups" width="1440" height="900" loading="lazy"></figure>
+        <h3 id="t5" class="rise" style="--i:2">Group<br>Shuffle</h3>
+        <p class="for rise" style="--i:3">For new groups, without the same friends every time.</p>
+        <p class="desc rise" style="--i:3">Paste a class list, choose how many groups or how many in each, and shuffle. It avoids last week's pairs, follows your seating rules (keep these two apart, keep these two together) and gives each group a colour and a shape. Drag names to fix things, mark who is absent, then show it full screen on the projector. Class lists stay in your browser.</p>
+        <div class="links rise" style="--i:4">
+          <a class="btn" href="https://jayamohanj-cmd.github.io/Group-Shuffle/">Open it <span class="arr" aria-hidden="true">→</span></a>
+          <a class="link" href="https://github.com/jayamohanj-cmd/Group-Shuffle">Code on GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="tool grid p-magenta" style="--h: 58svh" aria-labelledby="t6">
+      <div class="visual fit rise"><img src="img/slideshow-frame.jpg" alt="A slideshow title card, Studio Showcase, over a photo of an art class from 1899" width="1600" height="900" loading="lazy" style="object-fit: contain"></div>
+      <div class="cluster">
+        <figure class="rise" style="--i:1"><img src="img/slideshow-full.jpg" alt="Slideshow Maker: photo thumbnails, the preview and a strip of shots with a cut on every beat" width="1440" height="900" loading="lazy"></figure>
+        <h3 id="t6" class="rise" style="--i:2">Slideshow<br>Maker</h3>
+        <p class="for rise" style="--i:3">For the end-of-year video, or a screen in the hallway.</p>
+        <p class="desc rise" style="--i:3">Drop in a folder of photos and a few songs. It finds the beat and cuts to a new picture on it, keeps portraits in pairs and adds a title and an end card. Play it full screen on a loop, or export an MP4. Photos and music never leave your computer.</p>
+        <div class="links rise" style="--i:4">
+          <a class="btn" href="https://jayamohanj-cmd.github.io/Slideshow-Maker/">Open it <span class="arr" aria-hidden="true">→</span></a>
+          <a class="link" href="https://github.com/jayamohanj-cmd/Slideshow-Maker">Code on GitHub</a>
+        </div>
+      </div>
+    </article>
   </section>
 
   <section class="about wrap" id="about" aria-labelledby="about-h">
     <div class="grid">
       <h2 id="about-h" class="rise">Why these tools exist</h2>
       <div class="facts rise" style="--i:2">
-        <div><b>Made for</b><span>Middle school art, used anywhere</span></div>
+        <div><b>Made for</b><span>Art students and teachers, used anywhere</span></div>
         <div><b>Since</b><span>2025</span></div>
         <div><b>Costs</b><span>Nothing, no accounts</span></div>
       </div>
@@ -438,7 +488,7 @@ figcaption { font-size: var(--step-small); color: var(--muted); margin-top: 10px
   <div class="wrap grid top">
     <h2 class="rise">Got an idea<br>for a tool?</h2>
     <div class="invite rise" style="--i:1">
-      <p>Students and teachers suggest the next ones. Say what keeps getting stuck in your art room.</p>
+      <p>Students and teachers suggest the next ones. Say what keeps getting stuck in your classroom or studio.</p>
       <a class="btn" href="https://github.com/jayamohanj-cmd">Find me on GitHub <span class="arr" aria-hidden="true">→</span></a>
     </div>
     <ul class="rise" style="--i:2" aria-label="The tools">
@@ -446,24 +496,28 @@ figcaption { font-size: var(--step-small); color: var(--muted); margin-top: 10px
       <li><a href="https://jayamohanj-cmd.github.io/Manual-Mode/">Manual Mode</a></li>
       <li><a href="https://jayamohanj-cmd.github.io/Warmup-Drawings/">Drawing Warm-Up</a></li>
       <li><a href="https://jayamohanj-cmd.github.io/Stencil-Portraits-/">Spray Paint Portraits</a></li>
+      <li><a href="https://jayamohanj-cmd.github.io/Group-Shuffle/">Group Shuffle</a></li>
+      <li><a href="https://jayamohanj-cmd.github.io/Slideshow-Maker/">Slideshow Maker</a></li>
     </ul>
   </div>
   <div class="wrap legal">
-    <span>Photographs: "Students drawing in an art class, Western High School, Washington, D.C." by Frances Benjamin Johnston, 1899, public domain, <a href="https://commons.wikimedia.org/wiki/File:Students_drawing_in_an_art_class,_Western_High_School,_Washington,_D.C._LCCN2001699124.jpg">via Wikimedia Commons</a>. Stencil demo portrait: "Portrait of Man Leaning Away from Camera", unidentified photographer, CC0, Cleveland Museum of Art, <a href="https://commons.wikimedia.org/w/index.php?curid=77782977">via Wikimedia Commons</a>.</span>
+    <span>Photographs: "Students drawing in an art class, Western High School, Washington, D.C." by Frances Benjamin Johnston, 1899, public domain, <a href="https://commons.wikimedia.org/wiki/File:Students_drawing_in_an_art_class,_Western_High_School,_Washington,_D.C._LCCN2001699124.jpg">via Wikimedia Commons</a>. Stencil demo portrait: "Portrait of Man Leaning Away from Camera", unidentified photographer, CC0, Cleveland Museum of Art, <a href="https://commons.wikimedia.org/w/index.php?curid=77782977">via Wikimedia Commons</a>. Slideshow demo also uses "Young Woman in Bloomers", unidentified photographer, CC0, Cleveland Museum of Art, <a href="https://commons.wikimedia.org/w/index.php?curid=77782648">via Wikimedia Commons</a>. Group Shuffle shows a made-up sample class.</span>
     <span>Free to use. Code on GitHub.</span>
   </div>
-  <div class="bigname" aria-hidden="true">Art Room Tools</div>
+  <div class="bigname" aria-hidden="true">Open Studio</div>
 </footer>
 
 <script>
 (() => {
-  const P = { idea: 'p-yellow', warm: 'p-blue', camera: 'p-red', stencil: 'p-green' };
+  const P = { idea: 'p-yellow', warm: 'p-blue', camera: 'p-red', stencil: 'p-green', groups: 'p-orange', slides: 'p-magenta' };
   const hero = document.getElementById('hero');
   const T = {
     idea:    { word: 'an idea',         label: 'Open the Idea Generator', name: 'Idea Generator', line: 'Pull a card when you’re stuck.',      href: 'https://jayamohanj-cmd.github.io/Idea-Generator/' },
     warm:    { word: 'to warm up',      label: 'Open the Drawing Warm-Up', name: 'Daily Drawing Warm-Up', line: 'Five minutes of drawing to start class.',     href: 'https://jayamohanj-cmd.github.io/Warmup-Drawings/' },
     camera:  { word: 'camera practice', label: 'Open Manual Mode', name: 'Manual Mode Simulator', line: 'Practise aperture, shutter and ISO.',             href: 'https://jayamohanj-cmd.github.io/Manual-Mode/' },
-    stencil: { word: 'a stencil',       label: 'Open Spray Paint Portraits', name: 'Spray Paint Portraits', line: 'Turn a photo into stencils to cut.',   href: 'https://jayamohanj-cmd.github.io/Stencil-Portraits-/' }
+    stencil: { word: 'a stencil',       label: 'Open Spray Paint Portraits', name: 'Spray Paint Portraits', line: 'Turn a photo into stencils to cut.',   href: 'https://jayamohanj-cmd.github.io/Stencil-Portraits-/' },
+    groups:  { word: 'new groups',      label: 'Open Group Shuffle', name: 'Group Shuffle', line: 'Shuffle a class into fair groups.',          href: 'https://jayamohanj-cmd.github.io/Group-Shuffle/' },
+    slides:  { word: 'a slideshow',     label: 'Open Slideshow Maker', name: 'Slideshow Maker', line: 'Photos and music, cut on the beat.',     href: 'https://jayamohanj-cmd.github.io/Slideshow-Maker/' }
   };
   const order = Object.keys(T);
   const need = document.getElementById('need');
